@@ -27,4 +27,17 @@ export class UserService {
     await this.userRepository.save(newUser);
     return newUser;
   }
+
+  async getById(id: number) {
+    const user = await this.userRepository.findOne({ where: { id } });
+
+    if (user) {
+      return user;
+    }
+
+    throw new HttpException(
+      'User with this id does not exist',
+      HttpStatus.NOT_FOUND,
+    );
+  }
 }
